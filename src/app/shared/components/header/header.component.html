@@ -1,0 +1,84 @@
+<header class="header">
+  <div class="header__inner">
+    <a class="brand" routerLink="/">
+      <span class="brand__icon">⚱️</span>
+      <span class="brand__name">Craftify</span>
+    </a>
+
+    <nav class="nav">
+      <a class="nav__link" routerLink="/">Home</a>
+      <a class="nav__link" routerLink="/shop">Product</a>
+      <a class="nav__link" routerLink="/about">About</a>
+      <a class="nav__link" routerLink="/contact">Contact</a>
+      <a class="nav__link" routerLink="/pages">Pages</a>
+      
+      <!-- Admin/Seller Links (kept for functionality) -->
+      <a *ngIf="isAdmin()" class="nav__link" routerLink="/admin/products/approved">Pending Products</a>
+      <!-- Pending shops quick access for admins -->
+      <a *ngIf="isAdmin()" class="nav__link nav__pending" routerLink="/admin/shops/pending">
+        Pending Shops
+        <span *ngIf="pendingShops().length > 0" class="pending-badge">{{ pendingShops().length }}</span>
+      </a>
+      <a *ngIf="isSeller()" class="nav__link" [routerLink]="shopLink()">My Shop</a>
+    </nav>
+
+    <div class="header__actions">
+      <div class="search-bar">
+        <input type="text" placeholder="What are you looking for?">
+        <button class="search-btn">🔍</button>
+      </div>
+      
+      <div class="cart-info">
+        <span class="price">$18.00</span>
+        <span class="cart-icon">🛒</span>
+      </div>
+
+      <!-- Hamburger menu (replaces account icon) -->
+      <div class="hamburger-menu">
+        <button class="hamburger-btn" (click)="toggleMenu()" aria-label="Open menu">☰</button>
+
+        <!-- Overlay + Side Drawer (kept in DOM to allow animations) -->
+        <div class="side-overlay" [class.open]="menuOpen()" (click)="toggleMenu()" [attr.aria-hidden]="!menuOpen()"></div>
+
+        <aside class="side-drawer" [class.open]="menuOpen()" role="dialog" aria-label="Main menu" [attr.aria-hidden]="!menuOpen()">
+          <div class="drawer-header">
+            <button class="drawer-close" (click)="toggleMenu()" aria-label="Close">✕</button>
+            <div class="drawer-user">
+              <ng-container *ngIf="userName(); else guestLinksInline">
+                <div class="drawer-avatar">{{ (userName() || 'U').charAt(0) }}</div>
+                <div class="drawer-user-info">
+                  <strong class="user-name">{{ userName() }}</strong>
+                  <div class="user-role">Admin</div>
+                </div>
+              </ng-container>
+              <ng-template #guestLinksInline>
+                <a class="menu-item" routerLink="/login">Login</a>
+                <a class="menu-item" routerLink="/register">Register</a>
+              </ng-template>
+            </div>
+          </div>
+
+          <div class="drawer-body">
+            <div class="panel-section">
+              <div class="panel-section-title">Categories</div>
+              <ul class="categories-list">
+                  <li *ngFor="let c of categories()" class="cat-item" [class.open]="selectedCategory() === c.id">
+                    <button class="cat-btn" (click)="toggleCategory(c.id)">{{ c.nameEn }}</button>
+                    <ul class="sub-list" [class.open]="selectedCategory() === c.id">
+                    <li *ngFor="let s of currentSubcategories()" class="sub-item">
+                      <a (click)="toggleMenu()" [routerLink]="['/categories', c.id, 'subcategories']">{{ s.nameEn }}</a>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="drawer-footer">
+            <button class="menu-item logout" (click)="logout()">Logout</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</header>

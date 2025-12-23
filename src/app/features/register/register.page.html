@@ -1,0 +1,113 @@
+<div class="auth-page">
+  <div class="login-layout">
+    <div class="login-image">
+      <img src="https://images.unsplash.com/photo-1629278857525-07f91aa232dc?auto=format&fit=crop&w=1200&fm=jpg" alt="Handmade image">
+    </div>
+
+    <div class="card auth-card">
+    <div class="auth-header">
+      <h1 class="auth-title">Create Account</h1>
+      <p class="auth-subtitle">Join ArtEva community today</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div *ngIf="serverError()" class="alert">
+        {{ serverError() }}
+      </div>
+      <div *ngIf="successMessage()" class="alert alert--success">
+        {{ successMessage() }}
+      </div>
+      <div class="form-group">
+        <label for="userName">Username</label>
+        <input type="text" id="userName" class="input" formControlName="userName" placeholder="Choose a username" [class.input--invalid]="form.get('userName')?.invalid && (form.get('userName')?.touched || form.get('userName')?.dirty)">
+        <div class="form-error" *ngIf="form.get('userName')?.invalid && (form.get('userName')?.touched || form.get('userName')?.dirty)">
+          <div *ngIf="form.get('userName')?.errors?.['required']">
+            <ng-container *ngIf="lang() === 'ar'; else enUserReq">اسم المستخدم مطلوب.</ng-container>
+            <ng-template #enUserReq>Username is required.</ng-template>
+          </div>
+          <div *ngIf="form.get('userName')?.errors?.['minlength']">
+            <ng-container *ngIf="lang() === 'ar'; else enUserMin">يجب أن يتكون اسم المستخدم من 3 أحرف على الأقل.</ng-container>
+            <ng-template #enUserMin>Username must be at least 3 characters.</ng-template>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" class="input" formControlName="email" placeholder="Enter your email" [class.input--invalid]="form.get('email')?.invalid && (form.get('email')?.touched || form.get('email')?.dirty)">
+        <div class="form-error" *ngIf="form.get('email')?.invalid && (form.get('email')?.touched || form.get('email')?.dirty)">
+          <div *ngIf="form.get('email')?.errors?.['required']">
+            <ng-container *ngIf="lang() === 'ar'; else enEmailReq">البريد الإلكتروني مطلوب.</ng-container>
+            <ng-template #enEmailReq>Email is required.</ng-template>
+          </div>
+          <div *ngIf="form.get('email')?.errors?.['email']">
+            <ng-container *ngIf="lang() === 'ar'; else enEmailInvalid">يرجى إدخال بريد إلكتروني صالح.</ng-container>
+            <ng-template #enEmailInvalid>Please enter a valid email address.</ng-template>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="phoneNumber">Phone Number</label>
+        <input type="tel" id="phoneNumber" class="input" formControlName="phoneNumber" placeholder="Enter your phone number" [class.input--invalid]="form.get('phoneNumber')?.invalid && (form.get('phoneNumber')?.touched || form.get('phoneNumber')?.dirty)">
+        <div class="form-error" *ngIf="form.get('phoneNumber')?.invalid && (form.get('phoneNumber')?.touched || form.get('phoneNumber')?.dirty)">
+          <div *ngIf="form.get('phoneNumber')?.errors?.['required']">
+            <ng-container *ngIf="lang() === 'ar'; else enPhoneReq">رقم الهاتف مطلوب.</ng-container>
+            <ng-template #enPhoneReq>Phone number is required.</ng-template>
+          </div>
+          <div *ngIf="form.get('phoneNumber')?.errors?.['pattern']">
+            <ng-container *ngIf="lang() === 'ar'; else enPhoneInvalid">يرجى إدخال رقم هاتف صالح (أرقام فقط).</ng-container>
+            <ng-template #enPhoneInvalid>Please enter a valid phone number (digits only).</ng-template>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" class="input" formControlName="password" placeholder="Create a password" [class.input--invalid]="form.get('password')?.invalid && (form.get('password')?.touched || form.get('password')?.dirty)">
+        <div class="form-error" *ngIf="form.get('password')?.invalid && (form.get('password')?.touched || form.get('password')?.dirty)">
+          <div *ngIf="form.get('password')?.errors?.['required']">
+            <ng-container *ngIf="lang() === 'ar'; else enPassReq">كلمة المرور مطلوبة.</ng-container>
+            <ng-template #enPassReq>Password is required.</ng-template>
+          </div>
+          <div *ngIf="form.get('password')?.errors?.['minlength']">
+            <ng-container *ngIf="lang() === 'ar'; else enPassMin">يجب أن تكون كلمة المرور 8 أحرف على الأقل.</ng-container>
+            <ng-template #enPassMin>Password must be at least 8 characters.</ng-template>
+          </div>
+          <div *ngIf="form.get('password')?.errors?.['pattern']">
+            <ng-container *ngIf="lang() === 'ar'; else enPassPattern">يجب أن تحتوي كلمة المرور على حرف كبير، حرف صغير، رقم ورمز.</ng-container>
+            <ng-template #enPassPattern>Password must include uppercase, lowercase, a number and a special character.</ng-template>
+          </div>
+        </div>
+        <div class="form-hint">
+          <ng-container *ngIf="lang() === 'ar'; else enHint">نصيحة: 8+ أحرف، حرف كبير، حرف صغير، رقم ورمز.</ng-container>
+          <ng-template #enHint>Hint: 8+ characters, upper & lower case, number and symbol.</ng-template>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" class="input" formControlName="confirmPassword" placeholder="Confirm your password" 
+               [class.input--invalid]="(form.get('confirmPassword')?.touched || form.get('confirmPassword')?.dirty) && (form.get('confirmPassword')?.invalid || form.hasError('mismatch'))">
+        <div class="form-error" *ngIf="(form.get('confirmPassword')?.touched || form.get('confirmPassword')?.dirty)">
+          <div *ngIf="form.get('confirmPassword')?.errors?.['required']">
+            <ng-container *ngIf="lang() === 'ar'; else enConfirmReq">تأكيد كلمة المرور مطلوب.</ng-container>
+            <ng-template #enConfirmReq>Confirm password is required.</ng-template>
+          </div>
+          <div *ngIf="form.hasError('mismatch') && !form.get('confirmPassword')?.errors?.['required']">
+            <ng-container *ngIf="lang() === 'ar'; else enMismatch">كلمة المرور غير متطابقة.</ng-container>
+            <ng-template #enMismatch>Passwords do not match.</ng-template>
+          </div>
+        </div>
+      </div>
+      
+      <div class="form-actions">
+        <button type="submit" class="btn btn--primary btn--block" [disabled]="form.invalid || loading()">
+          {{ loading() ? 'Registering...' : 'Register' }}
+        </button>
+      </div>
+
+      <div class="auth-footer">
+        Already have an account? <a routerLink="/login">Login</a>
+      </div>
+    </form>
+    </div>
+  </div>
+</div>

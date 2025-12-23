@@ -1,0 +1,156 @@
+<div class="landing-container">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>The Best Ceramic Collection With <br> Quality Materials</h1>
+        <p>I am text block. Click edit button to change this text. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus leo.</p>
+      </div>
+      <a routerLink="/shop" class="btn-primary">Shop Now ></a>
+    </div>
+    <div class="hero-image">
+      <img [src]="heroImage" alt="Ceramic Collection">
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="categories-section" *ngIf="categories().length > 0">
+    <h2>Shop by Category</h2>
+    <div class="categories-grid">
+      <div class="category-card" *ngFor="let cat of categories()">
+        <div class="cat-image">
+          <!-- Placeholder if no image provided by API -->
+          <img [src]="cat.imageUrl || 'https://images.pexels.com/photos/4207892/pexels-photo-4207892.jpeg'" [alt]="cat.nameEn">
+        </div>
+        <h3>{{ cat.nameEn }}</h3>
+        <a [routerLink]="['/categories', cat.id, 'subcategories']" class="link-btn">Explore</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- New Arrivals / Products Section -->
+  <section class="products-section">
+    <div class="section-header">
+      <h2>New Arrival in the Best Category</h2>
+      <a routerLink="/shop" class="view-all">View All</a>
+    </div>
+    
+    <div class="products-grid">
+      <div class="product-card" *ngFor="let product of products()">
+        <div class="product-image">
+          <img [src]="product.images?.[0]?.url || 'https://images.pexels.com/photos/3543912/pexels-photo-3543912.jpeg'" [alt]="product.title">
+        </div>
+        <div class="product-info">
+          <h3>{{ product.title }}</h3>
+          <p class="price">${{ product.price }}</p>
+          <button class="add-to-cart">Add to cart</button>
+        </div>
+      </div>
+      
+      <!-- Fallback static items if no products loaded (for design visualization) -->
+      <ng-container *ngIf="products().length === 0">
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://images.pexels.com/photos/3543912/pexels-photo-3543912.jpeg" alt="Black Prism Vase">
+          </div>
+          <div class="product-info">
+            <h3>Black Prism Vase</h3>
+            <p class="price"><span class="original-price">$35.00</span> $25.00</p>
+            <button class="add-to-cart">Add to cart</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://images.pexels.com/photos/2362469/pexels-photo-2362469.jpeg" alt="Noir Elegance Bowl">
+          </div>
+          <div class="product-info">
+            <h3>Noir Elegance Bowl</h3>
+            <p class="price">$31.00</p>
+            <button class="add-to-cart">Add to cart</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://images.pexels.com/photos/1008693/pexels-photo-1008693.jpeg" alt="Tranquil Jade Dish">
+          </div>
+          <div class="product-info">
+            <h3>Tranquil Jade Dish</h3>
+            <p class="price">$27.00</p>
+            <button class="add-to-cart">Add to cart</button>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </section>
+
+  <!-- Process Section -->
+  <section class="process-section">
+    <h2>How We Make Quality Ceramics</h2>
+    
+    <div class="process-step">
+      <div class="step-image">
+        <img src="https://images.pexels.com/photos/4207892/pexels-photo-4207892.jpeg" alt="Choose Quality Materials">
+      </div>
+      <div class="step-content">
+        <span class="step-number">(1)</span>
+        <h3>Choose Quality Materials Appropriately</h3>
+        <p>We select the finest clay and minerals to ensure durability and aesthetic appeal in every piece we create.</p>
+      </div>
+    </div>
+
+    <div class="process-step reverse">
+      <div class="step-image">
+        <img src="https://images.pexels.com/photos/3543912/pexels-photo-3543912.jpeg" alt="Formed With Love">
+      </div>
+      <div class="step-content">
+        <span class="step-number">(2)</span>
+        <h3>Ceramics Are Formed With Love and Affection</h3>
+        <p>Our artisans pour their heart into shaping each vessel, ensuring unique character and perfect form.</p>
+      </div>
+    </div>
+
+    <div class="process-step">
+      <div class="step-image">
+        <img src="https://images.pexels.com/photos/2362469/pexels-photo-2362469.jpeg" alt="Quality Control">
+      </div>
+      <div class="step-content">
+        <span class="step-number">(3)</span>
+        <h3>Quality Control Before Reaching the Customer</h3>
+        <p>Every item undergoes rigorous inspection to guarantee it meets our high standards before it finds a home with you.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials-section">
+    <div class="testimonial-content">
+      <h2>What Clients Say About Our Products</h2>
+      <div class="quote-box">
+        <p>"The quality of these ceramics is outstanding. They've added such a warm, organic touch to my home decor. Highly recommended!"</p>
+        <div class="author">
+          <div class="avatar">JD</div>
+          <div>
+            <strong>John Doe</strong>
+            <span>Interior Designer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-image">
+      <img src="https://images.pexels.com/photos/1008693/pexels-photo-1008693.jpeg" alt="Happy Client">
+    </div>
+  </section>
+
+  <!-- Newsletter / Footer Pre-section -->
+  <section class="newsletter-section">
+    <div class="newsletter-content">
+      <h2>Special Day - Shop Before It Ends</h2>
+      <div class="countdown">
+        <div class="time-box"><span>27</span> Days</div>
+        <div class="time-box"><span>23</span> Hours</div>
+        <div class="time-box"><span>22</span> Minutes</div>
+        <div class="time-box"><span>09</span> Seconds</div>
+      </div>
+    </div>
+  </section>
+</div>

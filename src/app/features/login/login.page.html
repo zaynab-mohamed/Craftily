@@ -1,0 +1,60 @@
+<div class="auth-page">
+  <div class="login-layout">
+    <div class="login-image">
+      <img src="https://images.unsplash.com/photo-1567598403809-535c865c11e5?auto=format&fit=crop&w=1200&q=80" alt="Handmade pottery">
+    </div>
+
+    <div class="card auth-card">
+      <div class="auth-header">
+        <h1 class="auth-title">Welcome Back</h1>
+        <p class="auth-subtitle">Login to continue to ArtEva</p>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div *ngIf="serverError()" class="alert">
+        {{ serverError() }}
+      </div>
+      <div class="form-group">
+        <label for="userName">Username</label>
+        <input type="text" id="userName" class="input" formControlName="userName" placeholder="Enter your username" [class.input--invalid]="form.get('userName')?.invalid && (form.get('userName')?.touched || form.get('userName')?.dirty)">
+        <div class="form-error" *ngIf="form.get('userName')?.invalid && (form.get('userName')?.touched || form.get('userName')?.dirty)">
+          <ng-container *ngIf="lang() === 'ar'; else enUserReq">اسم المستخدم مطلوب.</ng-container>
+          <ng-template #enUserReq>Username is required.</ng-template>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" class="input" formControlName="password" placeholder="Enter your password" [class.input--invalid]="form.get('password')?.invalid && (form.get('password')?.touched || form.get('password')?.dirty)">
+        <div class="form-error" *ngIf="form.get('password')?.invalid && (form.get('password')?.touched || form.get('password')?.dirty)">
+          <div *ngIf="form.get('password')?.errors?.['required']">
+            <ng-container *ngIf="lang() === 'ar'; else enPassReq">كلمة المرور مطلوبة.</ng-container>
+            <ng-template #enPassReq>Password is required.</ng-template>
+          </div>
+          <div *ngIf="form.get('password')?.errors?.['minlength']">
+            <ng-container *ngIf="lang() === 'ar'; else enPassMin">يجب أن تكون كلمة المرور 8 أحرف على الأقل.</ng-container>
+            <ng-template #enPassMin>Password must be at least 8 characters.</ng-template>
+          </div>
+          <div *ngIf="form.get('password')?.errors?.['pattern']">
+            <ng-container *ngIf="lang() === 'ar'; else enPassPattern">يجب أن تحتوي كلمة المرور على حرف كبير، حرف صغير، رقم ورمز.</ng-container>
+            <ng-template #enPassPattern>Password must include uppercase, lowercase, a number and a special character.</ng-template>
+          </div>
+        </div>
+        <div class="form-hint">
+          <ng-container *ngIf="lang() === 'ar'; else enHint">نصيحة: 8+ أحرف، حرف كبير، حرف صغير، رقم ورمز.</ng-container>
+          <ng-template #enHint>Hint: 8+ characters, upper & lower case, number and symbol.</ng-template>
+        </div>
+      </div>
+      
+      <div class="form-actions">
+        <button type="submit" class="btn btn--primary btn--block" [disabled]="form.invalid || loading()">
+          {{ loading() ? 'Logging in...' : 'Login' }}
+        </button>
+      </div>
+
+        <div class="auth-footer">
+          Don't have an account? <a routerLink="/register">Register</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
